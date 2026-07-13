@@ -63,7 +63,7 @@ const Treatments = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl font-bold text-accent mb-6"
+            className="text-4xl md:text-5xl font-bold font-heading text-accent mb-6"
           >
             Our <span className="text-gradient">Premium Treatments</span>
           </motion.h2>
@@ -97,7 +97,7 @@ const Treatments = () => {
                 />
               </div>
               <div className="p-6 bg-white relative z-20 -mt-4 mx-4 mb-4 rounded-2xl shadow-sm border border-gray-50 group-hover:-translate-y-2 transition-transform duration-300">
-                <h3 className="text-xl font-bold text-accent mb-2">{treatment.title}</h3>
+                <h3 className="text-xl font-bold font-heading text-accent mb-2">{treatment.title}</h3>
                 <p className="text-gray-600 text-sm">{treatment.description}</p>
                 <div className="mt-4 pt-4 border-t border-gray-100">
                   <a href="#contact" className="text-primary font-semibold text-sm hover:text-primary-dark transition-colors flex items-center gap-1">

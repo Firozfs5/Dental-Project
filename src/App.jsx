@@ -8,6 +8,7 @@ import Reviews from './components/Reviews';
 import Location from './components/Location';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import BeforeAfterGallery from './components/BeforeAfterGallery';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Showcase />
         <AboutDoctor />
         <Treatments />
+        <BeforeAfterGallery />
         <Reviews />
         <Location />
         <Contact />

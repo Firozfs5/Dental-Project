@@ -48,7 +48,7 @@ const Showcase = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl font-bold text-accent mb-4"
+            className="text-4xl md:text-5xl font-bold font-heading text-accent mb-4"
           >
             Discover <span className="text-gradient">Our Services</span>
           </motion.h2>
@@ -86,7 +86,7 @@ const Showcase = () => {
                 <div className="absolute -top-10 right-6 w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center rotate-3 group-hover:rotate-0 transition-transform z-20">
                   {card.icon}
                 </div>
-                <h3 className="text-xl font-bold text-accent mb-2 group-hover:text-primary transition-colors">{card.title}</h3>
+                <h3 className="text-xl font-bold font-heading text-accent mb-2 group-hover:text-primary transition-colors">{card.title}</h3>
                 <p className="text-gray-600 text-sm">{card.description}</p>
               </div>
             </motion.a>

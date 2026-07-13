@@ -51,7 +51,7 @@ const Reviews = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl font-bold text-accent mb-6"
+            className="text-4xl md:text-5xl font-bold font-heading text-accent mb-6"
           >
             What Our <span className="text-gradient">Patients Say</span>
           </motion.h2>
@@ -109,7 +109,7 @@ const Reviews = () => {
                       className="w-12 h-12 rounded-full object-cover border-2 border-primary/20"
                     />
                     <div>
-                      <h4 className="font-bold text-accent">{review.name}</h4>
+                      <h4 className="font-bold font-heading text-accent">{review.name}</h4>
                       <p className="text-sm text-gray-500">Verified Patient</p>
                     </div>
                   </div>

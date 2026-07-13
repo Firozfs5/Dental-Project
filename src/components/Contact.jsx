@@ -17,7 +17,7 @@ const Contact = () => {
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-2xl translate-y-1/3 -translate-x-1/3"></div>
 
             <div className="relative z-10">
-              <h3 className="text-3xl font-bold mb-4">Get in Touch</h3>
+              <h3 className="text-3xl md:text-4xl font-bold font-heading mb-4">Get in Touch</h3>
               <p className="text-primary-light mb-12">
                 We'd love to hear from you. Book an appointment or reach out with any questions.
               </p>
@@ -58,7 +58,7 @@ const Contact = () => {
 
           {/* Contact Form */}
           <div className="lg:col-span-3 p-10 md:p-12">
-            <h3 className="text-3xl font-bold text-accent mb-8">Book an Appointment</h3>
+            <h3 className="text-3xl md:text-4xl font-bold font-heading text-accent mb-8">Book an Appointment</h3>
 
             <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
               <div className="grid md:grid-cols-2 gap-6">

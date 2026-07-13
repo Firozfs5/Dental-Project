@@ -27,7 +27,7 @@ const Counter = ({ end, label, suffix = '+' }) => {
 
   return (
     <div ref={ref} className="text-center p-4">
-      <div className="text-4xl font-extrabold text-primary mb-2">
+      <div className="text-4xl md:text-5xl font-extrabold text-primary mb-2 font-heading">
         {count}{suffix}
       </div>
       <div className="text-sm font-medium text-gray-500 uppercase tracking-wider">{label}</div>
@@ -51,7 +51,7 @@ const AboutDoctor = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-accent/80 to-transparent flex items-end p-8">
                 <div className="text-white">
-                  <h3 className="text-3xl font-bold mb-1">Dr. Sampath Kumar H.P</h3>
+                  <h3 className="text-3xl font-bold font-heading mb-1">Dr. Sampath Kumar H.P</h3>
                   <p className="text-primary-light font-medium text-lg">BDS - Chief Dental Surgeon</p>
                 </div>
               </div>
@@ -65,7 +65,7 @@ const AboutDoctor = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <h2 className="text-3xl font-bold text-accent mb-6">Expert Care You Can Trust</h2>
+                <h2 className="text-3xl md:text-4xl font-bold font-heading text-accent mb-6">Expert Care You Can Trust</h2>
                 <p className="text-gray-600 mb-6 leading-relaxed">
                   With extensive experience in modern dentistry, Dr. Sampath Kumar H.P is committed to providing top-quality dental care. Specializing in advanced treatments, he ensures that every patient receives personalized attention in a comfortable and safe environment.
                 </p>

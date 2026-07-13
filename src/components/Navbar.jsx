@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
 import { FaTooth } from 'react-icons/fa';
 
@@ -19,6 +19,7 @@ const Navbar = () => {
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
     { name: 'Treatments', href: '#treatments' },
+    { name: 'Gallery', href: '#before-after-gallery' },
     { name: 'Reviews', href: '#reviews' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -27,32 +28,42 @@ const Navbar = () => {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white/90 backdrop-blur-md shadow-md py-4' : 'bg-transparent py-6'
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className={`fixed w-full z-50 transition-all duration-500 border-b ${
+        isScrolled 
+          ? 'bg-white/95 backdrop-blur-xl shadow-sm border-gray-100 py-4' 
+          : 'bg-transparent border-transparent py-6'
       }`}
     >
       <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
         {/* Logo */}
-        <a href="#home" className="flex items-center gap-2 text-2xl font-bold text-primary-dark">
-          <FaTooth className="text-primary text-3xl" />
-          <span>Shri Balaji Dental</span>
+        <a href="#home" className="flex items-center gap-2.5 group">
+          <div className="bg-primary/10 p-2.5 rounded-xl group-hover:bg-primary/20 transition-colors duration-300">
+            <FaTooth className="text-primary text-2xl md:text-3xl" />
+          </div>
+          <span className={`text-xl md:text-2xl font-bold font-heading tracking-tight transition-colors duration-300 text-accent`}>
+            Shri Balaji Dental
+          </span>
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
-          <ul className="flex gap-6 text-gray-700 font-medium">
+        <div className="hidden lg:flex items-center gap-10">
+          <ul className="flex gap-8 font-medium">
             {navLinks.map((link) => (
               <li key={link.name}>
-                <a href={link.href} className="hover:text-primary transition-colors">
+                <a 
+                  href={link.href} 
+                  className={`relative text-[15px] transition-colors duration-300 hover:text-primary group text-gray-600`}
+                >
                   {link.name}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full rounded-full"></span>
                 </a>
               </li>
             ))}
           </ul>
           <a
             href="#contact"
-            className="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-full font-semibold shadow-lg shadow-primary/30 transition-all transform hover:-translate-y-0.5"
+            className="bg-primary hover:bg-primary-dark text-white px-7 py-3 rounded-full font-semibold shadow-[0_8px_20px_rgba(14,165,233,0.3)] hover:shadow-[0_10px_25px_rgba(14,165,233,0.4)] transition-all duration-300 transform hover:-translate-y-0.5"
           >
             Book Appointment
           </a>
@@ -60,7 +71,7 @@ const Navbar = () => {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-2xl text-primary-dark"
+          className={`lg:hidden text-2xl transition-colors text-accent`}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <FiX /> : <FiMenu />}
@@ -68,37 +79,40 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Nav */}
-      {isMobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-          className="md:hidden bg-white shadow-xl absolute w-full left-0 top-full"
-        >
-          <ul className="flex flex-col py-4 px-6 gap-4 text-lg font-medium text-gray-700">
-            {navLinks.map((link) => (
-              <li key={link.name}>
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            className="lg:hidden absolute top-full left-0 w-full bg-white shadow-2xl border-t border-gray-100"
+          >
+            <ul className="flex flex-col py-6 px-6 gap-6 text-lg font-medium text-gray-700">
+              {navLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block hover:text-primary transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+              <li className="pt-4 border-t border-gray-100">
                 <a
-                  href={link.href}
+                  href="#contact"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block hover:text-primary transition-colors"
+                  className="block text-center bg-primary text-white py-4 rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-dark transition-colors"
                 >
-                  {link.name}
+                  Book Appointment
                 </a>
               </li>
-            ))}
-            <li>
-              <a
-                href="#contact"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block text-center bg-primary text-white py-3 rounded-xl shadow-md mt-2"
-              >
-                Book Appointment
-              </a>
-            </li>
-          </ul>
-        </motion.div>
-      )}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.nav>
   );
 };

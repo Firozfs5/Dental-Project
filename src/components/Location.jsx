@@ -11,7 +11,7 @@ const Location = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl font-bold text-accent mb-6"
+            className="text-4xl md:text-5xl font-bold font-heading text-accent mb-6"
           >
             Visit Our <span className="text-gradient">Clinic</span>
           </motion.h2>
@@ -40,7 +40,7 @@ const Location = () => {
               <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-primary text-2xl shadow-md mb-6">
                 <FaMapMarkerAlt />
               </div>
-              <h3 className="text-xl font-bold text-accent mb-4">Clinic Address</h3>
+              <h3 className="text-xl font-bold font-heading text-accent mb-4">Clinic Address</h3>
               <p className="text-gray-600 leading-relaxed mb-6">
                 Shri Balaji Dental Clinic<br />
                 HD complex, opp. Shishkarani School,<br />
@@ -61,7 +61,7 @@ const Location = () => {
               <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-primary text-2xl shadow-md mb-6">
                 <FaClock />
               </div>
-              <h3 className="text-xl font-bold text-accent mb-4">Working Hours</h3>
+              <h3 className="text-xl font-bold font-heading text-accent mb-4">Working Hours</h3>
               <ul className="space-y-3 text-gray-600">
                 <li className="flex justify-between border-b border-gray-200 pb-2">
                   <span>Monday - Saturday</span>
