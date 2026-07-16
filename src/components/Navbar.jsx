@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
 import { FaTooth } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -16,12 +17,12 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Treatments', href: '#treatments' },
-    { name: 'Gallery', href: '#before-after-gallery' },
-    { name: 'Reviews', href: '#reviews' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '/#home' },
+    { name: 'About', href: '/#about' },
+    { name: 'Treatments', href: '/#treatments' },
+    { name: 'Gallery', href: '/#before-after-gallery' },
+    { name: 'Reviews', href: '/#reviews' },
+    { name: 'Contact', href: '/#contact' },
   ];
 
   return (
@@ -37,9 +38,9 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
         {/* Logo */}
-        <a href="#home" className="flex items-center gap-2.5 group">
+        <a href="/#home" aria-label="Go to home" className="flex items-center gap-2.5 group">
           <div className="bg-primary/10 p-2.5 rounded-xl group-hover:bg-primary/20 transition-colors duration-300">
-            <FaTooth className="text-primary text-2xl md:text-3xl" />
+            <FaTooth className="text-primary text-2xl md:text-3xl" aria-hidden="true" />
           </div>
           <span className={`text-xl md:text-2xl font-bold font-heading tracking-tight transition-colors duration-300 text-accent`}>
             Shri Balaji Dental
@@ -61,20 +62,22 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-          <a
-            href="#contact"
+          <Link
+            to="/book-appointment"
             className="bg-primary hover:bg-primary-dark text-white px-7 py-3 rounded-full font-semibold shadow-[0_8px_20px_rgba(14,165,233,0.3)] hover:shadow-[0_10px_25px_rgba(14,165,233,0.4)] transition-all duration-300 transform hover:-translate-y-0.5"
           >
             Book Appointment
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
         <button
           className={`lg:hidden text-2xl transition-colors text-accent`}
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
-          {isMobileMenuOpen ? <FiX /> : <FiMenu />}
+          {isMobileMenuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
         </button>
       </div>
 
@@ -101,13 +104,13 @@ const Navbar = () => {
                 </li>
               ))}
               <li className="pt-4 border-t border-gray-100">
-                <a
-                  href="#contact"
+                <Link
+                  to="/book-appointment"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="block text-center bg-primary text-white py-4 rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-dark transition-colors"
                 >
                   Book Appointment
-                </a>
+                </Link>
               </li>
             </ul>
           </motion.div>

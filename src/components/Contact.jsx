@@ -1,8 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FaPhoneAlt, FaEnvelope, FaWhatsapp } from 'react-icons/fa';
+import { FiArrowRight, FiCalendar } from 'react-icons/fi';
+import { useNavigate } from 'react-router-dom';
 
 const Contact = () => {
+  const navigate = useNavigate();
   return (
     <section id="contact" className="py-24 bg-secondary relative">
       <div className="absolute inset-0 bg-primary/5 clip-path-slant z-0"></div>
@@ -56,55 +59,37 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="lg:col-span-3 p-10 md:p-12">
-            <h3 className="text-3xl md:text-4xl font-bold font-heading text-accent mb-8">Book an Appointment</h3>
+          {/* Contact Form / CTA */}
+          <div className="lg:col-span-3 p-10 md:p-12 flex flex-col justify-center">
+            <div className="bg-primary/5 w-16 h-16 rounded-2xl flex items-center justify-center text-primary mb-6">
+              <FiCalendar className="text-3xl" aria-hidden="true" />
+            </div>
+            
+            <h3 className="text-3xl md:text-4xl font-bold font-heading text-accent mb-4">
+              Ready for a Brighter Smile?
+            </h3>
+            
+            <p className="text-gray-500 text-lg mb-10 max-w-md">
+              Skip the wait and schedule your visit online. Our dedicated booking portal makes it easy to choose your preferred date and time.
+            </p>
 
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
-                  <input
-                    type="text"
-                    placeholder="John Doe"
-                    className="w-full px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
-                  />
+            <button
+              onClick={() => navigate('/book-appointment')}
+              className="group w-full md:w-auto inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary-dark text-white font-bold py-4 px-8 rounded-xl shadow-[0_8px_20px_rgba(14,165,233,0.3)] hover:shadow-[0_10px_25px_rgba(14,165,233,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-lg"
+              aria-label="Go to booking page"
+            >
+              Book an Appointment Now
+              <FiArrowRight className="text-xl group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+            </button>
+            
+            <div className="mt-8 flex items-center gap-4 text-sm text-gray-500 border-t border-gray-100 pt-8">
+                <div className="flex -space-x-3">
+                    <img className="w-10 h-10 rounded-full border-2 border-white shadow-sm" src="https://ui-avatars.com/api/?name=Patient+1&background=random" alt="Patient avatar" />
+                    <img className="w-10 h-10 rounded-full border-2 border-white shadow-sm" src="https://ui-avatars.com/api/?name=Patient+2&background=random" alt="Patient avatar" />
+                    <img className="w-10 h-10 rounded-full border-2 border-white shadow-sm" src="https://ui-avatars.com/api/?name=Patient+3&background=random" alt="Patient avatar" />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-                  <input
-                    type="tel"
-                    placeholder="+91 98765 43210"
-                    className="w-full px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
-                <input
-                  type="email"
-                  placeholder="john@example.com"
-                  className="w-full px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">How can we help?</label>
-                <textarea
-                  rows="4"
-                  placeholder="Briefly describe your dental issue or preferred treatment..."
-                  className="w-full px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/30 transition-all transform hover:-translate-y-1"
-              >
-                Send Request
-              </button>
-            </form>
+                <p>Join 500+ happy patients who booked online this month.</p>
+            </div>
           </div>
 
         </div>
